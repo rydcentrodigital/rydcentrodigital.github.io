@@ -859,10 +859,93 @@ const RAW_CATALOG = [
     }
 ];
 
+const CATALOG_IMAGES = {
+    'gorra-st85': [{ src: './assets/catalog/page-02.webp' }],
+    'gorra-malla-84': [{ src: './assets/catalog/page-03.webp' }],
+    'gorra-st83': [{ src: './assets/catalog/page-04.webp' }],
+    'gorra-ojo-angel-malla': [{ src: './assets/catalog/page-05.webp' }],
+    'gorra-bulld强化': [{ src: './assets/catalog/page-06.webp' }],
+    'gorra-dryfit': [{ src: './assets/catalog/page-07.webp' }],
+    'gorra-ojo-angel': [{ src: './assets/catalog/page-08.webp' }],
+    'gorra-combinada': [{ src: './assets/catalog/page-09.webp' }],
+    'gorra-malla-foam': [{ src: './assets/catalog/page-10.webp' }],
+    'gorra-gap-drill': [
+        { src: './assets/catalog/page-11.webp', label: 'Variante roja' },
+        { src: './assets/catalog/page-12.webp', label: 'Variantes de color' }
+    ],
+    'gorra-st72-st73': [
+        { src: './assets/catalog/page-13.webp', label: 'ST-72' },
+        { src: './assets/catalog/page-14.webp', label: 'ST-73' }
+    ],
+    'polo-combinado-waffle': [{ src: './assets/catalog/page-16.webp' }],
+    'polo-columbia-waffle': [{ src: './assets/catalog/page-17.webp' }],
+    'polo-pique-6040': [{ src: './assets/catalog/page-18.webp' }],
+    'polo-escolar': [{ src: './assets/catalog/page-19.webp' }],
+    'polo-ojo-angel': [{ src: './assets/catalog/page-20.webp' }],
+    'polo-dryfit-waffle': [
+        { src: './assets/catalog/page-21.webp', label: 'Dry Fit' },
+        { src: './assets/catalog/page-22.webp', label: 'Waffle Dry' }
+    ],
+    'polo-algodon-100': [
+        { src: './assets/catalog/page-23.webp', label: 'Caballero' },
+        { src: './assets/catalog/page-24.webp', label: 'Mujer' },
+        { src: './assets/catalog/page-25.webp', label: 'Niñas y niños' }
+    ],
+    'camiseta-dryfit-oa': [{ src: './assets/catalog/page-27.webp' }],
+    'camiseta-dryfit-ml': [{ src: './assets/catalog/page-28.webp' }],
+    'playera-uv-ninos': [{ src: './assets/catalog/page-29.webp' }],
+    'camiseta-dryfit-capucha': [
+        { src: './assets/catalog/page-30.webp', label: 'Adultos' },
+        { src: './assets/catalog/page-31.webp', label: 'Niñas y niños' }
+    ],
+    'camiseta-cuello-v-df': [{ src: './assets/catalog/page-32.webp' }],
+    'camiseta-cuello-v-alg': [{ src: './assets/catalog/page-33.webp' }],
+    'camiseta-cuello-redondo': [
+        { src: './assets/catalog/page-34.webp', label: 'Adultos' },
+        { src: './assets/catalog/page-35.webp', label: 'Niñas y niños' }
+    ],
+    'camiseta-sin-mangas': [{ src: './assets/catalog/page-36.webp' }],
+    'camiseta-oversize': [
+        { src: './assets/catalog/page-37.webp', label: 'Manga corta' },
+        { src: './assets/catalog/page-38.webp', label: 'Manga larga' }
+    ],
+    'camiseta-sublicotton': [{ src: './assets/catalog/page-39.webp' }],
+    'camisa-columbia-hombre': [
+        { src: './assets/catalog/page-41.webp', label: 'Manga larga' },
+        { src: './assets/catalog/page-42.webp', label: 'Manga corta' }
+    ],
+    'camisa-columbia-mujer': [
+        { src: './assets/catalog/page-43.webp', label: 'Manga larga' },
+        { src: './assets/catalog/page-44.webp', label: 'Manga corta' }
+    ],
+    'camisa-oxford-hombre': [
+        { src: './assets/catalog/page-45.webp', label: 'Manga corta' },
+        { src: './assets/catalog/page-46.webp', label: 'Manga larga' }
+    ],
+    'camisa-oxford-mujer': [
+        { src: './assets/catalog/page-47.webp', label: 'Manga corta' },
+        { src: './assets/catalog/page-48.webp', label: 'Manga larga' }
+    ],
+    'abrigo-hoodie-sin-zipper': [{ src: './assets/catalog/page-50.webp' }],
+    'abrigo-hoodie-con-zipper': [{ src: './assets/catalog/page-51.webp' }],
+    'abrigo-jacquard': [{ src: './assets/catalog/page-52.webp' }],
+    'abrigo-hoodie-escolar': [{ src: './assets/catalog/page-53.webp' }],
+    'abrigo-escolar-sin-capucha': [
+        { src: './assets/catalog/page-54.webp', label: 'Muestra 1' },
+        { src: './assets/catalog/page-55.webp', label: 'Muestra 2' }
+    ],
+    'chaleco-ch001': [{ src: './assets/catalog/page-57.webp' }],
+    'chaleco-ch002': [{ src: './assets/catalog/page-58.webp' }],
+    'chaleco-ch003': [{ src: './assets/catalog/page-59.webp' }]
+};
+
 export class StaticProductRepository extends ProductRepositoryPort {
     constructor() {
         super();
-        this.products = RAW_CATALOG.map(data => new Product(data));
+        this.products = RAW_CATALOG.map(data => new Product({
+            ...data,
+            catalogImages: CATALOG_IMAGES[data.id]
+        }));
     }
 
     getAll() {

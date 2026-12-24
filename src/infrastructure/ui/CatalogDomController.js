@@ -12,6 +12,7 @@ export class CatalogDomController {
       search: '',
       selectedColors: {},
       modalProduct: null,
+      modalPreview: 'illustration',
       modalColorIdx: 0,
       modalSize: '',
       modalCustomType: 'Bordado Computarizado',
@@ -73,6 +74,7 @@ export class CatalogDomController {
     window.openProductModal = productId => this.openProductModal(productId);
     window.changeCardColor = (productId, colorIdx) => this.changeCardColor(productId, colorIdx);
     window.closeProductModal = () => this.closeProductModal();
+    window.selectModalPreview = view => this.selectModalPreview(view);
     window.selectModalColor = index => this.selectModalColor(index);
     window.selectModalSize = size => this.selectModalSize(size);
     window.selectModalPlacement = place => this.selectModalPlacement(place);
@@ -251,6 +253,7 @@ export class CatalogDomController {
     if (!product) return;
 
     this.uiState.modalProduct = product;
+    this.uiState.modalPreview = 'illustration';
     this.uiState.modalColorIdx = this.uiState.selectedColors[product.id] || 0;
     this.uiState.modalSize = product.sizes[0];
     this.uiState.modalCustomType = 'Bordado Computarizado';
@@ -290,6 +293,13 @@ export class CatalogDomController {
     modal.setAttribute('aria-hidden', 'true');
     this.uiState.modalProduct = null;
     document.body.style.overflow = '';
+  }
+
+  selectModalPreview(view) {
+    const product = this.uiState.modalProduct;
+    if (!product || !['illustration', 'catalog'].includes(view) || (view === 'catalog' && !product.catalogImages.length)) return;
+    this.uiState.modalPreview = view;
+    this.updateModalUI();
   }
 
   selectModalColor(index) {
@@ -344,10 +354,39 @@ export class CatalogDomController {
     const product = this.uiState.modalProduct;
     if (!product) return;
     const activeColor = product.colors[this.uiState.modalColorIdx];
+    const catalogImageButton = document.getElementById('modalCatalogButton');
+    const illustrationButton = document.getElementById('modalIllustrationButton');
+    const catalogContainer = document.getElementById('modalCatalogContainer');
+    const placementControls = document.getElementById('modalPlacementControls');
+    const showCatalogImage = this.uiState.modalPreview === 'catalog' && product.catalogImages.length > 0;
 
     document.getElementById('modalSelectedColorLabel').textContent = activeColor.name;
     document.getElementById('modalSvgContainer').innerHTML =
       GarmentSvgRenderer.render(product, activeColor, this.uiState.modalPlacement, true);
+    document.getElementById('modalSvgContainer').classList.toggle('hidden', showCatalogImage);
+    catalogContainer.classList.toggle('hidden', !showCatalogImage);
+    document.getElementById('modalCatalogNote').classList.toggle('hidden', !showCatalogImage);
+    placementControls.classList.toggle('hidden', showCatalogImage);
+
+    illustrationButton.setAttribute('aria-pressed', String(!showCatalogImage));
+    catalogImageButton.setAttribute('aria-pressed', String(showCatalogImage));
+    illustrationButton.className = `px-3 py-2 rounded-lg text-xs font-semibold transition ${showCatalogImage ? 'text-gray-600 hover:bg-gray-100' : 'bg-brand-black text-white'}`;
+    catalogImageButton.className = `px-3 py-2 rounded-lg text-xs font-semibold transition ${showCatalogImage ? 'bg-brand-black text-white' : 'text-gray-600 hover:bg-gray-100'}`;
+    catalogImageButton.classList.toggle('hidden', product.catalogImages.length === 0);
+
+    if (showCatalogImage) {
+      const columns = product.catalogImages.length === 1 ? 'grid-cols-1' : product.catalogImages.length === 2 ? 'grid-cols-2' : 'grid-cols-3';
+      catalogContainer.className = `grid w-full h-[270px] gap-2 my-2 ${columns}`;
+      catalogContainer.innerHTML = product.catalogImages.map(image => `
+        <figure class="min-w-0 h-full flex flex-col items-center justify-center rounded-xl bg-white border border-gray-200 p-1.5">
+          <img src="${this.escapeHtml(image.src)}" alt="${this.escapeHtml(`${product.name}${image.label ? ` - ${image.label}` : ''}`)}"
+            class="w-full flex-1 min-h-0 object-contain" loading="lazy" decoding="async">
+          ${image.label ? `<figcaption class="text-[10px] font-semibold text-gray-600 text-center mt-1">${this.escapeHtml(image.label)}</figcaption>` : ''}
+        </figure>
+      `).join('');
+    } else {
+      catalogContainer.innerHTML = '';
+    }
 
     document.getElementById('modalSwatches').innerHTML = product.colors.map((color, index) => {
       const active = index === this.uiState.modalColorIdx;

@@ -509,8 +509,13 @@
       <div class="grid grid-cols-1 lg:grid-cols-12">
         <!-- Vista Previa Interactiva SVG + Simulación de Bordado/Estampado -->
         <div class="lg:col-span-6 bg-brand-gray p-6 sm:p-8 flex flex-col items-center justify-between border-b lg:border-b-0 lg:border-r border-gray-200">
-          <div class="w-full flex items-center justify-between text-xs text-gray-500 mb-2">
-            <span class="font-semibold"><i class="fa-solid fa-eye text-amber-600 mr-1"></i> Vista Previa en Vivo</span>
+          <div class="w-full flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500 mb-2">
+            <div class="inline-flex items-center gap-1 rounded-xl bg-white p-1 border border-gray-200" role="group" aria-label="Vista del producto">
+              <button id="modalIllustrationButton" type="button" aria-pressed="true" onclick="selectModalPreview('illustration')"
+                class="px-3 py-2 rounded-lg text-xs font-semibold transition bg-brand-black text-white">Ilustración</button>
+              <button id="modalCatalogButton" type="button" aria-pressed="false" onclick="selectModalPreview('catalog')"
+                class="px-3 py-2 rounded-lg text-xs font-semibold transition text-gray-600 hover:bg-gray-100">Foto del catálogo</button>
+            </div>
             <span id="modalSelectedColorLabel" class="font-bold text-brand-black bg-white px-2.5 py-1 rounded-lg border border-gray-200">Negro</span>
           </div>
 
@@ -519,8 +524,13 @@
             <!-- SVG inyectado dinámicamente -->
           </div>
 
+          <div id="modalCatalogContainer" class="hidden w-full h-[270px] gap-2 my-2" aria-live="polite"></div>
+          <p id="modalCatalogNote" class="hidden text-[11px] text-center text-gray-600 mb-2">
+            Foto de referencia del catálogo. El color seleccionado se actualiza en la ilustración.
+          </p>
+
           <!-- Selector de Ubicación de Bordado / Estampado -->
-          <div class="w-full bg-white p-3.5 rounded-xl border border-gray-200 mt-2">
+          <div id="modalPlacementControls" class="w-full bg-white p-3.5 rounded-xl border border-gray-200 mt-2">
             <span class="text-[11px] font-bold uppercase text-gray-500 block mb-2">Simular Ubicación de Logo / Arte:</span>
             <div id="placementButtons" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
               <!-- Botones generados según tipo de prenda -->

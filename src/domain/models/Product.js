@@ -1,5 +1,5 @@
 export class Product {
-  constructor({ id, code, category, svgType, name, fabric, tags, description, sizes, colors }) {
+  constructor({ id, code, category, svgType, name, fabric, tags, description, sizes, colors, catalogImages = [] }) {
     this.id = id;
     this.code = code;
     this.category = category;
@@ -10,6 +10,7 @@ export class Product {
     this.description = description;
     this.sizes = sizes;
     this.colors = colors;
+    this.catalogImages = catalogImages;
   }
 
   matchesFilter({ category, fabric, searchTerm }) {

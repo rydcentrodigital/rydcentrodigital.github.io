@@ -21,4 +21,5 @@ Después del despliegue, las rutas relativas del proyecto deben funcionar desde 
 - `src/application`: casos de uso y puertos.
 - `src/infrastructure`: repositorio de productos, adaptador de WhatsApp y UI.
 - `assets/styles.css`: estilos complementarios.
+- `assets/catalog/`: fotos de prendas del catálogo, servidas como imágenes estáticas.
 - `index.html`: estructura principal.
