@@ -572,7 +572,7 @@
       <div class="grid grid-cols-1 gap-2 pt-1">
         <button onclick="sendWhatsAppQuote('18494393535')" class="w-full bg-green-600 hover:bg-green-700 text-white font-display font-extrabold text-xs sm:text-sm py-3 px-4 rounded-xl shadow-md transition flex items-center justify-center gap-2">
           <i class="fa-brands fa-whatsapp text-lg"></i>
-          <span>Enviar Cotización (849-439-3535)</span>
+          <span>WhatsApp / Ventas (849-439-3535)</span>
         </button>
       </div>
     </div>
