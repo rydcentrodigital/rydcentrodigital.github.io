@@ -83,6 +83,12 @@
           <a href="#servicios" class="hidden lg:inline-flex text-sm font-semibold text-gray-700 hover:text-brand-black px-3 py-2 rounded-lg transition">
             Servicios
           </a>
+          <a href="#faq" class="hidden lg:inline-flex text-sm font-semibold text-gray-700 hover:text-brand-black px-3 py-2 rounded-lg transition">
+            Preguntas
+          </a>
+          <a href="#ubicacion" class="hidden lg:inline-flex text-sm font-semibold text-gray-700 hover:text-brand-black px-3 py-2 rounded-lg transition">
+            Ubicación
+          </a>
           <button 
             onclick="toggleCartDrawer(true)" 
             class="relative inline-flex items-center gap-2.5 bg-brand-black hover:bg-brand-dark text-white font-semibold px-4 py-2.5 rounded-xl border border-brand-gold/40 shadow-sm transition active:scale-95"
@@ -165,6 +171,14 @@
             <a href="https://wa.me/18494393535?text=Hola%20R%26D%20Rodrigo%20Centro%20Digital,%20me%20gustar%C3%ADa%20solicitar%20una%20cotizaci%C3%B3n%20de%20ropa%20personalizada." target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-sm sm:text-base px-6 py-3.5 rounded-xl transition">
               <i class="fa-brands fa-whatsapp text-green-400 text-lg"></i>
               <span>Cotizar por WhatsApp</span>
+            </a>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
+            <a href="#faq" class="text-gray-300 hover:text-brand-gold transition">
+              <i class="fa-regular fa-circle-question mr-1.5"></i>Preguntas frecuentes
+            </a>
+            <a href="#ubicacion" class="text-gray-300 hover:text-brand-gold transition">
+              <i class="fa-solid fa-location-dot mr-1.5"></i>Ubicación y horario
             </a>
           </div>
 
@@ -366,7 +380,120 @@
     </div>
   </section>
 
-  <!-- 8. FOOTER COMPLETO CON DATOS REALES DEL CATÁLOGO -->
+  <!-- 8. PREGUNTAS FRECUENTES -->
+  <section id="faq" aria-labelledby="faqTitle" class="bg-white border-t border-gray-200 py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Estamos para ayudarte</span>
+        <h2 id="faqTitle" class="font-display font-black text-2xl sm:text-4xl text-brand-black uppercase mt-1">Preguntas frecuentes</h2>
+        <p class="text-sm sm:text-base text-gray-600 mt-2">Información útil para preparar tu pedido y personalización.</p>
+      </div>
+
+      <div class="space-y-3">
+        <details open class="group rounded-xl border border-gray-200 bg-brand-gray/50 px-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-display font-bold text-sm sm:text-base text-brand-black">
+            ¿Cuál es el pedido mínimo?
+            <i class="fa-solid fa-chevron-down shrink-0 text-amber-600 transition-transform group-open:rotate-180"></i>
+          </summary>
+          <p class="pb-4 text-sm leading-relaxed text-gray-600">Puedes realizar tu pedido desde una prenda. Si necesitas varias unidades o una producción para tu empresa, institución o evento, podemos ayudarte a organizar las opciones de personalización.</p>
+        </details>
+
+        <details class="group rounded-xl border border-gray-200 bg-brand-gray/50 px-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-display font-bold text-sm sm:text-base text-brand-black">
+            ¿Puedo ver el precio y el total de mi cotización en la página?
+            <i class="fa-solid fa-chevron-down shrink-0 text-amber-600 transition-transform group-open:rotate-180"></i>
+          </summary>
+          <p class="pb-4 text-sm leading-relaxed text-gray-600">Estamos preparando los precios por modelo. Mientras se completa esa información, envíanos tu selección por WhatsApp y confirmaremos el precio según la prenda, la cantidad y la personalización solicitada.</p>
+        </details>
+
+        <details class="group rounded-xl border border-gray-200 bg-brand-gray/50 px-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-display font-bold text-sm sm:text-base text-brand-black">
+            ¿Qué tipos de personalización realizan?
+            <i class="fa-solid fa-chevron-down shrink-0 text-amber-600 transition-transform group-open:rotate-180"></i>
+          </summary>
+          <p class="pb-4 text-sm leading-relaxed text-gray-600">Trabajamos diferentes opciones, como bordado computarizado, sublimación y estampado. Te orientaremos sobre la técnica más adecuada de acuerdo con la prenda y el diseño que quieras realizar.</p>
+        </details>
+
+        <details class="group rounded-xl border border-gray-200 bg-brand-gray/50 px-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-display font-bold text-sm sm:text-base text-brand-black">
+            ¿Cuánto tiempo tarda la producción?
+            <i class="fa-solid fa-chevron-down shrink-0 text-amber-600 transition-transform group-open:rotate-180"></i>
+          </summary>
+          <p class="pb-4 text-sm leading-relaxed text-gray-600">El tiempo depende de las características y cantidad del pedido. Al revisar los detalles de tu solicitud, te confirmaremos el plazo estimado antes de iniciar la producción.</p>
+        </details>
+
+        <details class="group rounded-xl border border-gray-200 bg-brand-gray/50 px-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-display font-bold text-sm sm:text-base text-brand-black">
+            ¿Qué métodos de pago aceptan?
+            <i class="fa-solid fa-chevron-down shrink-0 text-amber-600 transition-transform group-open:rotate-180"></i>
+          </summary>
+          <p class="pb-4 text-sm leading-relaxed text-gray-600">Aceptamos pagos por transferencia. Los datos necesarios se coordinan directamente al confirmar tu pedido.</p>
+        </details>
+
+        <details class="group rounded-xl border border-gray-200 bg-brand-gray/50 px-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-display font-bold text-sm sm:text-base text-brand-black">
+            ¿Puedo retirar mi pedido o recibirlo por envío?
+            <i class="fa-solid fa-chevron-down shrink-0 text-amber-600 transition-transform group-open:rotate-180"></i>
+          </summary>
+          <p class="pb-4 text-sm leading-relaxed text-gray-600">Sí. Puedes visitarnos y retirar tu pedido en el negocio, coordinar una entrega o solicitar un envío dentro del país o al extranjero. El costo y el tiempo se confirman según el destino.</p>
+        </details>
+
+        <details class="group rounded-xl border border-gray-200 bg-brand-gray/50 px-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-display font-bold text-sm sm:text-base text-brand-black">
+            ¿Cómo les envío mi logo o diseño?
+            <i class="fa-solid fa-chevron-down shrink-0 text-amber-600 transition-transform group-open:rotate-180"></i>
+          </summary>
+          <p class="pb-4 text-sm leading-relaxed text-gray-600">Puedes compartir el archivo o la imagen por WhatsApp al <a href="https://wa.me/18494393535" target="_blank" rel="noopener" class="font-bold text-green-700 underline hover:text-green-800">849-439-3535</a>. Cuéntanos también en qué prenda y lugar deseas aplicarlo.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. UBICACIÓN Y HORARIO -->
+  <section id="ubicacion" aria-labelledby="locationTitle" class="bg-brand-black py-16 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-gold">Visítanos o coordina tu entrega</span>
+        <h2 id="locationTitle" class="font-display font-black text-2xl sm:text-4xl uppercase mt-1">Ubicación y horario</h2>
+        <p class="text-sm sm:text-base text-gray-300 mt-2">Recibimos clientes en nuestro negocio. También puedes retirar tu pedido o coordinar una entrega.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        <div class="rounded-2xl border border-white/10 bg-brand-dark p-6 sm:p-8">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="w-11 h-11 rounded-xl bg-brand-gold text-brand-black flex items-center justify-center text-lg"><i class="fa-solid fa-clock"></i></span>
+            <h3 class="font-display font-extrabold text-lg">Horario comercial</h3>
+          </div>
+          <dl class="space-y-3 text-sm">
+            <div class="flex justify-between gap-4 border-b border-white/10 pb-2"><dt class="text-gray-300">Lunes a viernes</dt><dd class="font-semibold text-right">8:00 a. m. – 6:30 p. m.</dd></div>
+            <div class="flex justify-between gap-4 border-b border-white/10 pb-2"><dt class="text-gray-300">Sábado</dt><dd class="font-semibold text-right">8:00 a. m. – 2:00 p. m.</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-gray-300">Domingo</dt><dd class="font-semibold text-right">Cerrado</dd></div>
+          </dl>
+
+          <div class="mt-7 border-t border-white/10 pt-6">
+            <h3 class="font-display font-extrabold text-base">Visitas, retiros y envíos</h3>
+            <p class="mt-2 text-sm leading-relaxed text-gray-300">Puedes visitarnos durante el horario comercial, retirar tu pedido o coordinar una entrega. Realizamos envíos a todo el país y al extranjero; consulta el costo y el tiempo según tu destino.</p>
+            <a href="https://maps.google.com/maps?q=18.5474853515625%2C-70.04777526855469&z=17&hl=es" target="_blank" rel="noopener" class="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-brand-gold px-5 py-3 text-sm font-extrabold text-brand-black transition hover:bg-brand-goldHover">
+              <i class="fa-solid fa-diamond-turn-right"></i>Cómo llegar
+            </a>
+          </div>
+        </div>
+
+        <div class="min-h-[320px] overflow-hidden rounded-2xl border border-white/10 bg-brand-dark">
+          <iframe
+            title="Mapa de ubicación de R&D Rodrigo Centro Digital"
+            src="https://maps.google.com/maps?q=18.5474853515625%2C-70.04777526855469&z=17&hl=es&output=embed"
+            class="h-full min-h-[320px] w-full border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FOOTER COMPLETO CON DATOS REALES DEL CATÁLOGO -->
   <footer class="bg-brand-black text-white border-t-4 border-brand-gold">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
