@@ -74,7 +74,6 @@ export class CatalogDomController {
     window.openProductModal = productId => this.openProductModal(productId);
     window.changeCardColor = (productId, colorIdx) => this.changeCardColor(productId, colorIdx);
     window.closeProductModal = () => this.closeProductModal();
-    window.selectModalPreview = view => this.selectModalPreview(view);
     window.selectModalColor = index => this.selectModalColor(index);
     window.selectModalSize = size => this.selectModalSize(size);
     window.selectModalPlacement = place => this.selectModalPlacement(place);

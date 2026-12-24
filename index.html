@@ -511,9 +511,9 @@
         <div class="lg:col-span-6 bg-brand-gray p-6 sm:p-8 flex flex-col items-center justify-between border-b lg:border-b-0 lg:border-r border-gray-200">
           <div class="w-full flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500 mb-2">
             <div class="inline-flex items-center gap-1 rounded-xl bg-white p-1 border border-gray-200" role="group" aria-label="Vista del producto">
-              <button id="modalIllustrationButton" type="button" aria-pressed="true" onclick="selectModalPreview('illustration')"
+              <button id="modalIllustrationButton" type="button" aria-pressed="true" onclick="window.app.selectModalPreview('illustration')"
                 class="px-3 py-2 rounded-lg text-xs font-semibold transition bg-brand-black text-white">Ilustración</button>
-              <button id="modalCatalogButton" type="button" aria-pressed="false" onclick="selectModalPreview('catalog')"
+              <button id="modalCatalogButton" type="button" aria-pressed="false" onclick="window.app.selectModalPreview('catalog')"
                 class="px-3 py-2 rounded-lg text-xs font-semibold transition text-gray-600 hover:bg-gray-100">Foto del catálogo</button>
             </div>
             <span id="modalSelectedColorLabel" class="font-bold text-brand-black bg-white px-2.5 py-1 rounded-lg border border-gray-200">Negro</span>
