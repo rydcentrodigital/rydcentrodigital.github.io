@@ -3,12 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo de ropa y personalización textil de R&D Rodrigo Centro Digital: gorras, poloshirts, camisetas, camisas, abrigos y chalecos.">
+  <meta property="og:title" content="R&D Rodrigo Centro Digital | Catálogo">
+  <meta property="og:description" content="Cotiza prendas personalizadas para uniformes, promociones y eventos.">
+  <meta property="og:type" content="website">
   <title>R&D Rodrigo Centro Digital | Catálogo de Ropa y Personalización</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="./assets/styles.css">
   <script>
     tailwind.config = {
       theme: {
@@ -158,7 +163,7 @@
       <!-- Barra de Navegación por Categorías Exactas del Catálogo -->
       <nav aria-label="Categorías del catálogo" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-2.5 border-t border-gray-100">
         <button onclick="selectCategory('Todos')" data-cat="Todos" class="nav-cat-btn px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-brand-gold text-brand-black shadow-sm">
-          Todos (34)
+          Todos
         </button>
         <button onclick="selectCategory('Gorras')" data-cat="Gorras" class="nav-cat-btn px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-gray-600 hover:bg-brand-gray hover:text-brand-black">
           Gorras
@@ -245,7 +250,7 @@
                 <span class="text-brand-gold group-hover:text-brand-black text-lg"><i class="fa-solid fa-hat-cowboy-side"></i></span>
                 <div>
                   <span class="font-display font-extrabold text-xs uppercase block">Gorras</span>
-                  <span class="text-[11px] opacity-75">10 estilos</span>
+                  <span class="text-[11px] opacity-75"><span data-cat-count="Gorras">0</span> estilos</span>
                 </div>
               </button>
 
@@ -253,7 +258,7 @@
                 <span class="text-brand-gold group-hover:text-brand-black text-lg"><i class="fa-solid fa-shirt"></i></span>
                 <div>
                   <span class="font-display font-extrabold text-xs uppercase block">Poloshirts</span>
-                  <span class="text-[11px] opacity-75">7 modelos</span>
+                  <span class="text-[11px] opacity-75"><span data-cat-count="Poloshirts">0</span> modelos</span>
                 </div>
               </button>
 
@@ -261,7 +266,7 @@
                 <span class="text-brand-gold group-hover:text-brand-black text-lg"><i class="fa-solid fa-tshirt"></i></span>
                 <div>
                   <span class="font-display font-extrabold text-xs uppercase block">Camisetas</span>
-                  <span class="text-[11px] opacity-75">9 estilos</span>
+                  <span class="text-[11px] opacity-75"><span data-cat-count="Camisetas">0</span> estilos</span>
                 </div>
               </button>
 
@@ -307,7 +312,7 @@
         <p class="text-sm text-gray-600 mt-1">Haz clic en los círculos de color para previsualizar el tono en cada prenda o abre el personalizador.</p>
       </div>
       <div class="text-sm font-semibold text-gray-700 bg-brand-gray px-4 py-2 rounded-xl border border-gray-200 self-start md:self-auto">
-        Mostrando <span id="productCount" class="font-display font-extrabold text-brand-black">34</span> productos
+        Mostrando <span id="productCount" class="font-display font-extrabold text-brand-black">0</span> productos
       </div>
     </div>
 
@@ -438,9 +443,9 @@
         <div>
           <h4 class="font-display font-extrabold text-sm uppercase tracking-wider text-brand-gold mb-4">Líneas del Catálogo</h4>
           <ul class="grid grid-cols-2 gap-2.5 text-sm text-gray-300">
-            <li><button onclick="jumpToCategory('Gorras')" class="hover:text-brand-gold transition">• Gorras (10 estilos)</button></li>
-            <li><button onclick="jumpToCategory('Poloshirts')" class="hover:text-brand-gold transition">• Poloshirts (7 modelos)</button></li>
-            <li><button onclick="jumpToCategory('Camisetas')" class="hover:text-brand-gold transition">• Camisetas (9 estilos)</button></li>
+            <li><button onclick="jumpToCategory('Gorras')" class="hover:text-brand-gold transition">• Gorras (<span data-cat-count="Gorras">0</span> estilos)</button></li>
+            <li><button onclick="jumpToCategory('Poloshirts')" class="hover:text-brand-gold transition">• Poloshirts (<span data-cat-count="Poloshirts">0</span> modelos)</button></li>
+            <li><button onclick="jumpToCategory('Camisetas')" class="hover:text-brand-gold transition">• Camisetas (<span data-cat-count="Camisetas">0</span> estilos)</button></li>
             <li><button onclick="jumpToCategory('Camisas')" class="hover:text-brand-gold transition">• Camisas Columbia &amp; Oxford</button></li>
             <li><button onclick="jumpToCategory('Abrigos')" class="hover:text-brand-gold transition">• Abrigos &amp; Hoodies</button></li>
             <li><button onclick="jumpToCategory('Chalecos')" class="hover:text-brand-gold transition">• Chalecos Reflectivos</button></li>
@@ -487,7 +492,7 @@
   </footer>
 
   <!-- 5. MODAL DE DETALLE Y PERSONALIZACIÓN DE PRENDA -->
-  <div id="productModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/70 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
+  <div id="productModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/70 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
     <div class="bg-white w-full max-w-4xl rounded-2xl shadow-2xl border border-gray-200 overflow-hidden my-auto animate-fadeIn">
       <!-- Header Modal -->
       <div class="flex items-center justify-between px-6 py-4 bg-brand-black text-white border-b border-brand-gold/30">
@@ -591,13 +596,13 @@
 
   <!-- 6. CAJÓN LATERAL (DRAWER) DE CARRITO / COTIZADOR WHATSAPP -->
   <div id="cartDrawerBackdrop" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs transition-opacity" onclick="toggleCartDrawer(false)"></div>
-  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+  <aside id="cartDrawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cartDrawerTitle" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
     <!-- Header Drawer -->
     <div class="bg-brand-black text-white px-6 py-4 flex items-center justify-between border-b border-brand-gold/40">
       <div class="flex items-center gap-2.5">
         <i class="fa-solid fa-clipboard-check text-brand-gold text-xl"></i>
         <div>
-          <h3 class="font-display font-extrabold text-base uppercase">Lista de Cotización</h3>
+          <h3 id="cartDrawerTitle" class="font-display font-extrabold text-base uppercase">Lista de Cotización</h3>
           <p class="text-[11px] text-gray-400">R&amp;D Rodrigo Centro Digital</p>
         </div>
       </div>
@@ -641,6 +646,7 @@
     <i class="fa-solid fa-circle-check text-brand-gold text-base"></i>
     <span id="toastMessage">Prenda agregada a tu cotización</span>
   </div>
+<<<<<<< HEAD
 
   <!-- SCRIPT PRINCIPAL DE DATOS DEL CATÁLOGO Y RENDERIZADO -->
   <script>
@@ -2250,5 +2256,8 @@
       updateCartUI();
     });
   </script>
+=======
+  <script type="module" src="./src/main.js"></script>
+>>>>>>> 3b08196 (feat: Enhance quote management and UI interactions)
 </body>
 </html>

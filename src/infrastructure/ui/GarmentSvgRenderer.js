@@ -1,6 +1,5 @@
 export class GarmentSvgRenderer {
   static render(product, colorObj, placement = null, isLarge = false) {
-    // Copia aquí exactamente el cuerpo de tu función renderGarmentSVG(product, colorObj, placement, isLarge)
     const fill = colorObj.primary || '#18191B';
     const isLight = ['#FFFFFF', '#F3EAC2', '#FEF3C7', '#FEF08A', '#FDE047', '#D9F99D', '#D4E11E', '#7DD3FC', '#5EEAD4', '#E0D4B7', '#D2C29D'].includes(fill.toUpperCase());
     const stroke = isLight ? '#475569' : '#0F172A';

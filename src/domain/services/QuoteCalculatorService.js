@@ -4,7 +4,7 @@ export class QuoteCalculatorService {
   }
 
   static formatQuoteSummary(items, clientName) {
-    const validClient = clientName.trim() || 'Cliente Web';
+    const validClient = String(clientName || '').trim() || 'Cliente Web';
     let message = `¡Hola *R&D Rodrigo Centro Digital*! 👋\nSolicito cotización del siguiente pedido de catálogo:\n\n`;
     message += `*Cliente / Empresa:* ${validClient}\n`;
     message += `----------------------------------\n`;

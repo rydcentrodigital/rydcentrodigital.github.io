@@ -4,7 +4,28 @@ import { QuoteCalculatorService } from '../../domain/services/QuoteCalculatorSer
 export class ManageQuoteUseCase {
   constructor(quoteSenderPort) {
     this.quoteSender = quoteSenderPort;
-    this.items = [];
+    this.items = this.loadItems();
+  }
+
+  loadItems() {
+    try {
+      if (typeof localStorage === 'undefined') return [];
+      const savedItems = JSON.parse(localStorage.getItem('rd-cotizacion') || '[]');
+      return Array.isArray(savedItems)
+        ? savedItems.map(item => new QuoteItem(item))
+        : [];
+    } catch {
+      return [];
+    }
+  }
+
+  saveItems() {
+    try {
+      if (typeof localStorage === 'undefined') return;
+      localStorage.setItem('rd-cotizacion', JSON.stringify(this.items));
+    } catch {
+      // The quote still works in memory if storage is unavailable.
+    }
   }
 
   addItem(itemData) {
@@ -16,6 +37,7 @@ export class ManageQuoteUseCase {
     } else {
       this.items.push(newItem);
     }
+    this.saveItems();
     return this.getSummary();
   }
 
@@ -26,12 +48,15 @@ export class ManageQuoteUseCase {
     item.qty += delta;
     if (item.qty <= 0) {
       this.removeItem(itemId);
+    } else {
+      this.saveItems();
     }
     return this.getSummary();
   }
 
   removeItem(itemId) {
     this.items = this.items.filter(i => i.id !== itemId);
+    this.saveItems();
     return this.getSummary();
   }
 

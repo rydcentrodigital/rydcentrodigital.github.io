@@ -14,8 +14,8 @@ export class Product {
 
   matchesFilter({ category, fabric, searchTerm }) {
     const matchCat = category === 'Todos' || this.category === category;
-    const matchFab = fabric === 'Todos' || this.tags.includes(fabric);
-    const q = searchTerm.trim().toLowerCase();
+    const matchFab = fabric === 'Todos' || (this.tags || []).includes(fabric);
+    const q = String(searchTerm || '').trim().toLowerCase();
     
     const matchSearch = !q ||
       this.name.toLowerCase().includes(q) ||
