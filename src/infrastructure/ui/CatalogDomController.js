@@ -5,6 +5,7 @@ export class CatalogDomController {
     this.productRepo = productRepo;
     this.filterCatalogUseCase = filterCatalogUseCase;
     this.manageQuoteUseCase = manageQuoteUseCase;
+    this.zoomTrigger = null;
 
     this.uiState = {
       category: 'Todos',
@@ -13,6 +14,7 @@ export class CatalogDomController {
       selectedColors: {},
       modalProduct: null,
       modalPreview: 'illustration',
+      zoomedCatalogImage: false,
       modalColorIdx: 0,
       modalSize: '',
       modalCustomType: 'Bordado Computarizado',
@@ -60,6 +62,10 @@ export class CatalogDomController {
 
     document.addEventListener('keydown', (event) => {
       if (event.key !== 'Escape') return;
+      if (this.uiState.zoomedCatalogImage) {
+        this.closeCatalogImage();
+        return;
+      }
       if (this.uiState.modalProduct) this.closeProductModal();
       this.toggleCartDrawer(false);
     });
@@ -74,6 +80,8 @@ export class CatalogDomController {
     window.openProductModal = productId => this.openProductModal(productId);
     window.changeCardColor = (productId, colorIdx) => this.changeCardColor(productId, colorIdx);
     window.closeProductModal = () => this.closeProductModal();
+    window.openCatalogImage = (src, alt) => this.openCatalogImage(src, alt);
+    window.closeCatalogImage = () => this.closeCatalogImage();
     window.selectModalColor = index => this.selectModalColor(index);
     window.selectModalSize = size => this.selectModalSize(size);
     window.selectModalPlacement = place => this.selectModalPlacement(place);
@@ -259,7 +267,7 @@ export class CatalogDomController {
     this.uiState.modalQty = 12;
 
     const placements = product.category === 'Gorras'
-      ? ['Frente Gorra', 'Lateral Gorra', 'Sin Logo']
+      ? ['Frente Gorra', 'Lateral Gorra']
       : ['Pecho Izquierdo', 'Pecho Centro', 'Espalda Completa', 'Manga'];
     this.uiState.modalPlacement = placements[0];
 
@@ -287,6 +295,7 @@ export class CatalogDomController {
   }
 
   closeProductModal() {
+    this.closeCatalogImage(false);
     const modal = document.getElementById('productModal');
     modal.classList.add('hidden');
     modal.setAttribute('aria-hidden', 'true');
@@ -299,6 +308,39 @@ export class CatalogDomController {
     if (!product || !['illustration', 'catalog'].includes(view) || (view === 'catalog' && !product.catalogImages.length)) return;
     this.uiState.modalPreview = view;
     this.updateModalUI();
+  }
+
+  openCatalogImage(src, alt) {
+    const product = this.uiState.modalProduct;
+    if (!product?.catalogImages.some(image => image.src === src)) return;
+
+    const image = document.getElementById('catalogImageZoomImage');
+    image.src = src;
+    image.alt = alt;
+
+    this.zoomTrigger = document.activeElement;
+    const zoom = document.getElementById('catalogImageZoom');
+    zoom.classList.remove('hidden');
+    zoom.classList.add('flex');
+    zoom.setAttribute('aria-hidden', 'false');
+    this.uiState.zoomedCatalogImage = true;
+    document.getElementById('catalogImageZoomClose').focus();
+  }
+
+  closeCatalogImage(restoreFocus = true) {
+    const zoom = document.getElementById('catalogImageZoom');
+    if (!zoom || !this.uiState.zoomedCatalogImage) return;
+
+    zoom.classList.add('hidden');
+    zoom.classList.remove('flex');
+    zoom.setAttribute('aria-hidden', 'true');
+    const image = document.getElementById('catalogImageZoomImage');
+    image.removeAttribute('src');
+    image.alt = '';
+    this.uiState.zoomedCatalogImage = false;
+    const trigger = this.zoomTrigger;
+    this.zoomTrigger = null;
+    if (restoreFocus) trigger?.focus();
   }
 
   selectModalColor(index) {
@@ -332,10 +374,6 @@ export class CatalogDomController {
         ? 'ctype-btn text-left p-2.5 rounded-xl border-2 border-brand-black bg-brand-gold/20 text-xs font-bold text-brand-black transition'
         : 'ctype-btn text-left p-2.5 rounded-xl border border-gray-200 hover:border-gray-400 text-xs font-semibold text-gray-700 transition';
     });
-    if (customType === 'Prenda Lisa (Sin personalizar)') {
-      this.uiState.modalPlacement = 'Sin Logo';
-      this.updateModalUI();
-    }
   }
 
   changeModalQty(delta) {
@@ -378,8 +416,14 @@ export class CatalogDomController {
       catalogContainer.className = `grid w-full h-[270px] gap-2 my-2 ${columns}`;
       catalogContainer.innerHTML = product.catalogImages.map(image => `
         <figure class="min-w-0 h-full flex flex-col items-center justify-center rounded-xl bg-white border border-gray-200 p-1.5">
-          <img src="${this.escapeHtml(image.src)}" alt="${this.escapeHtml(`${product.name}${image.label ? ` - ${image.label}` : ''}`)}"
-            class="w-full flex-1 min-h-0 object-contain" loading="lazy" decoding="async">
+          <button type="button" onclick="window.app.openCatalogImage(this.dataset.src, this.dataset.alt)"
+            data-src="${this.escapeHtml(image.src)}" data-alt="${this.escapeHtml(`${product.name}${image.label ? ` - ${image.label}` : ''}`)}"
+            aria-label="Ampliar foto de ${this.escapeHtml(product.name)}${image.label ? ` - ${this.escapeHtml(image.label)}` : ''}"
+            class="group min-h-0 w-full flex-1 cursor-zoom-in overflow-hidden rounded-lg border-0 bg-transparent p-0 focus:outline-none focus:ring-2 focus:ring-brand-gold">
+            <img src="${this.escapeHtml(image.src)}" alt="${this.escapeHtml(`${product.name}${image.label ? ` - ${image.label}` : ''}`)}"
+              class="h-full w-full object-contain transition-transform duration-200 group-hover:scale-105" loading="lazy" decoding="async">
+            <span class="sr-only">Toca para ampliar</span>
+          </button>
           ${image.label ? `<figcaption class="text-[10px] font-semibold text-gray-600 text-center mt-1">${this.escapeHtml(image.label)}</figcaption>` : ''}
         </figure>
       `).join('');
