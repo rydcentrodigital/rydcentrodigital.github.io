@@ -918,6 +918,112 @@ const RAW_CATALOG = [
             { name: 'Blanco / Dorado', primary: '#FFFFFF', secondary: '#F4C414' }
         ],
         price: 6499
+    },
+
+    // ==================== PERSONALIZACIÓN Y SERVICIOS ====================
+    {
+        id: 'serv-bordado-polos',
+        code: 'SERV-BP',
+        category: 'Personalización',
+        svgType: 'tshirt',
+        name: 'Bordado de Polos',
+        fabric: 'Servicio de bordado',
+        tags: ['Bordado'],
+        description: 'Servicio de bordado computarizado aplicado a polos.',
+        sizes: ['Por pieza'],
+        colors: [{ name: 'Negro', primary: '#18191B' }],
+        price: 250
+    },
+    {
+        id: 'serv-bordado-espalda',
+        code: 'SERV-BE',
+        category: 'Personalización',
+        svgType: 'tshirt',
+        name: 'Bordado Espalda Mediano',
+        fabric: 'Servicio de bordado',
+        tags: ['Bordado'],
+        description: 'Bordado de tamaño mediano en la espalda.',
+        sizes: ['Por pieza'],
+        colors: [{ name: 'Negro', primary: '#18191B' }],
+        price: 300
+    },
+    {
+        id: 'serv-bordado-gorras',
+        code: 'SERV-BG',
+        category: 'Personalización',
+        svgType: 'cap-6panel',
+        name: 'Bordados de Gorras',
+        fabric: 'Servicio de bordado',
+        tags: ['Bordado'],
+        description: 'Servicio de bordado aplicado a gorras.',
+        sizes: ['Por pieza'],
+        colors: [{ name: 'Negro', primary: '#18191B' }],
+        price: 300
+    },
+    {
+        id: 'serv-diseno-bordado',
+        code: 'SERV-DB',
+        category: 'Personalización',
+        svgType: 'tshirt',
+        name: 'Diseño de Bordado',
+        fabric: 'Diseño gráfico',
+        tags: ['Diseño'],
+        description: 'Preparación y digitalización de diseño para bordado.',
+        sizes: ['Por diseño'],
+        colors: [{ name: 'Dorado', primary: '#F4C414' }],
+        price: 600
+    },
+    {
+        id: 'serv-bordado-toalla',
+        code: 'SERV-BT',
+        category: 'Personalización',
+        svgType: 'tshirt',
+        name: 'Bordado de Toalla',
+        fabric: 'Servicio de bordado',
+        tags: ['Bordado'],
+        description: 'Servicio de bordado aplicado a toallas.',
+        sizes: ['Por pieza'],
+        colors: [{ name: 'Blanco', primary: '#FFFFFF' }],
+        price: 400
+    },
+    {
+        id: 'serv-bordado-piezas',
+        code: 'SERV-BPZ',
+        category: 'Personalización',
+        svgType: 'tshirt',
+        name: 'Bordados de Piezas',
+        fabric: 'Servicio de bordado',
+        tags: ['Bordado'],
+        description: 'Bordado sobre piezas adicionales.',
+        sizes: ['Por pieza'],
+        colors: [{ name: 'Negro', primary: '#18191B' }],
+        price: 300
+    },
+    {
+        id: 'serv-bordado-adicional',
+        code: 'SERV-BA',
+        category: 'Personalización',
+        svgType: 'tshirt',
+        name: 'Bordado Adicional',
+        fabric: 'Servicio de bordado',
+        tags: ['Bordado'],
+        description: 'Bordado adicional sobre una pieza ya personalizada.',
+        sizes: ['Por pieza'],
+        colors: [{ name: 'Negro', primary: '#18191B' }],
+        price: 200
+    },
+    {
+        id: 'serv-dtf-bolsillo',
+        code: 'SERV-DTF',
+        category: 'Personalización',
+        svgType: 'tshirt',
+        name: 'Impresión DTF Tipo Bolsillo',
+        fabric: 'Servicio de impresión',
+        tags: ['DTF'],
+        description: 'Impresión DTF de tamaño tipo bolsillo.',
+        sizes: ['Por pieza'],
+        colors: [{ name: 'Morado', primary: '#4C1D95' }],
+        price: 250
     }
 ];
 
@@ -1008,6 +1114,30 @@ export class StaticProductRepository extends ProductRepositoryPort {
             ...data,
             catalogImages: CATALOG_IMAGES[data.id]
         }));
+        const csvPricesByProductId = {
+            'polo-columbia-waffle': 1900,
+            'polo-combinado-waffle': 900,
+            'polo-dryfit-waffle': 800,
+            'polo-pique-6040': 700,
+            'camiseta-dryfit-oa': 500,
+            'abrigo-hoodie-sin-zipper': 1200,
+            'abrigo-hoodie-con-zipper': 1400,
+            'abrigo-jacquard': 1350,
+            'gorra-malla-84': 550,
+            'gorra-bulld强化': 400,
+            'camisa-oxford-hombre': 1350,
+            'camisa-columbia-hombre': 2100,
+            'camisa-columbia-mujer': 2100,
+            'camisa-oxford-mujer': 1200,
+            'camiseta-sublicotton': 450,
+            'abrigo-hoodie-escolar': 650,
+            'playera-uv-ninos': 450
+        };
+        this.products.forEach(product => {
+            if (csvPricesByProductId[product.id] !== undefined) {
+                product.price = csvPricesByProductId[product.id];
+            }
+        });
     }
 
     getAll() {
