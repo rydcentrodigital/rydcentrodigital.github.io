@@ -172,6 +172,7 @@ export class CatalogDomController {
             <div class="text-[11px] font-bold uppercase tracking-wider text-amber-600">${this.escapeHtml(product.fabric)}</div>
             <h3 class="font-display font-extrabold text-sm sm:text-base text-brand-black leading-snug group-hover:text-amber-600 transition">${this.escapeHtml(product.name)}</h3>
             <p class="text-xs text-gray-500 line-clamp-2">Tallas: <span class="text-gray-700 font-medium">${product.sizes.slice(0, 5).join(', ')}${product.sizes.length > 5 ? '...' : ''}</span></p>
+            ${product.price > 0 ? `<div class="font-display font-black text-lg text-brand-black">RD$ ${this.formatPrice(product.price)}</div>` : ''}
             <div class="pt-1 flex flex-wrap items-center gap-1.5">
               ${swatchesHtml}
               ${extraColorsCount > 0 ? `<span class="text-[11px] font-bold text-gray-500 ml-1">+${extraColorsCount} más</span>` : ''}
@@ -195,6 +196,13 @@ export class CatalogDomController {
       '"': '&quot;',
       "'": '&#039;'
     })[character]);
+  }
+
+  formatPrice(amount) {
+    return new Intl.NumberFormat('es-DO', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }).format(amount);
   }
 
   normalizeQuantity(value) {
@@ -275,6 +283,9 @@ export class CatalogDomController {
     document.getElementById('modalCodeBadge').textContent = `CÓDIGO: ${product.code}`;
     document.getElementById('modalTitle').textContent = product.name;
     document.getElementById('modalDesc').textContent = product.description;
+    document.getElementById('modalPrice').textContent =
+      product.price > 0 ? `Precio del combo: RD$ ${this.formatPrice(product.price)}` : '';
+    document.getElementById('modalPrice').classList.toggle('hidden', product.price <= 0);
     document.getElementById('modalColorCount').textContent = `${product.colors.length} tonos disponibles`;
     document.getElementById('modalQtyInput').value = 12;
 
@@ -473,7 +484,8 @@ export class CatalogDomController {
       size: this.uiState.modalSize,
       customType: this.uiState.modalCustomType,
       placement: this.uiState.modalPlacement,
-      qty: quantity
+      qty: quantity,
+      price: product.price
     });
 
     this.updateCartUI(summary);
@@ -493,6 +505,13 @@ export class CatalogDomController {
     document.getElementById('cartBadge').textContent = summary.totalUniqueItems;
     document.getElementById('cartTotalUnits').textContent =
       `${summary.totalUnits} ${summary.totalUnits === 1 ? 'unidad' : 'unidades'}`;
+    const cartTotalPrice = document.getElementById('cartTotalPrice');
+    if (cartTotalPrice) {
+      cartTotalPrice.textContent = summary.totalPrice > 0
+        ? `Total estimado: RD$ ${this.formatPrice(summary.totalPrice)}`
+        : '';
+      cartTotalPrice.classList.toggle('hidden', summary.totalPrice <= 0);
+    }
 
     const container = document.getElementById('cartItemsContainer');
     if (summary.items.length === 0) {
@@ -530,6 +549,12 @@ export class CatalogDomController {
           <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>${this.escapeHtml(item.customType)}
           ${item.placement && item.placement !== 'Sin Logo' ? `(${this.escapeHtml(item.placement)})` : ''}
         </div>
+        ${item.price > 0 ? `
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-gray-500">Precio:</span>
+            <span class="font-display font-black text-brand-black">RD$ ${this.formatPrice(item.price * item.qty)}</span>
+          </div>
+        ` : ''}
         <div class="flex items-center justify-between pt-2 border-t border-gray-100">
           <span class="text-[11px] font-bold text-gray-500">Cantidad:</span>
           <div class="flex items-center gap-2">

@@ -856,6 +856,68 @@ const RAW_CATALOG = [
             { name: 'Amarillo Lumínico', primary: '#D4E11E' },
             { name: 'Azul Royal', primary: '#1D4ED8' }
         ]
+    },
+
+    // ==================== COMBOS DE OFERTA ====================
+    {
+        id: 'combo-oferta-1',
+        code: 'COMBO 1',
+        category: 'Combos de Oferta',
+        svgType: 'combo',
+        name: 'Combo de Oferta #1',
+        fabric: 'Oferta especial',
+        tags: ['Oferta'],
+        description: 'Combo de oferta con 100 tarjetas de presentación incluidas gratis.',
+        sizes: ['Personalizado'],
+        colors: [
+            { name: 'Dorado', primary: '#F4C414' }
+        ],
+        price: 4500
+    },
+    {
+        id: 'combo-oferta-2',
+        code: 'COMBO 2',
+        category: 'Combos de Oferta',
+        svgType: 'combo',
+        name: 'Combo de Oferta #2',
+        fabric: 'Camisas tipo Columbia',
+        tags: ['Oferta', 'Tipo Columbia'],
+        description: 'Combo de oferta con camisas tipo Columbia.',
+        sizes: ['Personalizado'],
+        colors: [
+            { name: 'Azul Marino', primary: '#17223B' }
+        ],
+        price: 8800
+    },
+    {
+        id: 'combo-oferta-3',
+        code: 'COMBO 3',
+        category: 'Combos de Oferta',
+        svgType: 'combo',
+        name: 'Combo de Oferta #3',
+        fabric: 'Oferta especial',
+        tags: ['Oferta'],
+        description: 'Combo de oferta con 200 tarjetas de presentación incluidas gratis.',
+        sizes: ['Personalizado'],
+        colors: [
+            { name: 'Negro / Dorado', primary: '#18191B', secondary: '#F4C414' }
+        ],
+        price: 7800
+    },
+    {
+        id: 'combo-oferta-4',
+        code: 'COMBO 4',
+        category: 'Combos de Oferta',
+        svgType: 'combo',
+        name: 'Combo de Oferta #4',
+        fabric: 'Oferta especial',
+        tags: ['Oferta'],
+        description: 'Combo de oferta con 150 tarjetas de presentación incluidas gratis.',
+        sizes: ['Personalizado'],
+        colors: [
+            { name: 'Blanco / Dorado', primary: '#FFFFFF', secondary: '#F4C414' }
+        ],
+        price: 6499
     }
 ];
 

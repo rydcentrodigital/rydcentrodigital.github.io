@@ -1,5 +1,5 @@
 export class Product {
-  constructor({ id, code, category, svgType, name, fabric, tags, description, sizes, colors, catalogImages = [] }) {
+  constructor({ id, code, category, svgType, name, fabric, tags, description, sizes, colors, price = 0, catalogImages = [] }) {
     this.id = id;
     this.code = code;
     this.category = category;
@@ -10,6 +10,7 @@ export class Product {
     this.description = description;
     this.sizes = sizes;
     this.colors = colors;
+    this.price = Number(price) || 0;
     this.catalogImages = catalogImages;
   }
 

@@ -185,6 +185,9 @@
         <button onclick="selectCategory('Chalecos')" data-cat="Chalecos" class="nav-cat-btn px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-gray-600 hover:bg-brand-gray hover:text-brand-black">
           Chalecos
         </button>
+        <button onclick="selectCategory('Combos de Oferta')" data-cat="Combos de Oferta" class="nav-cat-btn px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-gray-600 hover:bg-brand-gray hover:text-brand-black">
+          Combos de Oferta
+        </button>
       </nav>
     </div>
   </header>
@@ -338,6 +341,7 @@
         <button onclick="selectCategory('Camisas')" data-tab="Camisas" class="tab-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-gray-700 hover:bg-gray-100 border border-gray-200 transition">Camisas</button>
         <button onclick="selectCategory('Abrigos')" data-tab="Abrigos" class="tab-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-gray-700 hover:bg-gray-100 border border-gray-200 transition">Abrigos</button>
         <button onclick="selectCategory('Chalecos')" data-tab="Chalecos" class="tab-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-gray-700 hover:bg-gray-100 border border-gray-200 transition">Chalecos</button>
+        <button onclick="selectCategory('Combos de Oferta')" data-tab="Combos de Oferta" class="tab-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-gray-700 hover:bg-gray-100 border border-gray-200 transition">Combos de Oferta</button>
       </div>
 
       <!-- Fila 2: Filtro Secundario por Tela / Uso -->
@@ -660,6 +664,7 @@
           <div>
             <h3 id="modalTitle" class="font-display font-black text-xl sm:text-2xl text-brand-black uppercase leading-tight">Título del Producto</h3>
             <p id="modalDesc" class="text-sm text-gray-600 mt-1.5 leading-relaxed">Descripción técnica de la tela y confección.</p>
+            <p id="modalPrice" class="hidden text-lg font-display font-black text-brand-black mt-2"></p>
           </div>
 
           <!-- 1. Selector de Color -->
@@ -758,6 +763,7 @@
         <span class="font-semibold text-gray-600">Total de prendas a cotizar:</span>
         <span id="cartTotalUnits" class="font-display font-black text-lg text-brand-black">0 unidades</span>
       </div>
+      <div id="cartTotalPrice" class="hidden text-right text-sm font-display font-extrabold text-amber-700"></div>
 
       <div>
         <label for="clientNameInput" class="block text-xs font-bold uppercase text-gray-700 mb-1">Tu Nombre o Empresa:</label>

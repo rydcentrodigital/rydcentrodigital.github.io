@@ -199,6 +199,20 @@ export class GarmentSvgRenderer {
         `;
       }
 
+      if (product.svgType === 'combo') {
+        return `
+          <svg viewBox="0 0 200 190" class="${sizeClass} drop-shadow-md transition-all duration-300" role="img" aria-label="Combo de oferta">
+            <rect x="42" y="36" width="116" height="118" rx="12" fill="#111315" stroke="#F4C414" stroke-width="3"/>
+            <rect x="58" y="52" width="84" height="50" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+            <path d="M100 52 V102 M58 76 H142" stroke="#F4C414" stroke-width="5"/>
+            <path d="M100 52 C72 34 68 58 100 76 C132 58 128 34 100 52 Z" fill="#F4C414" stroke="#111315" stroke-width="2"/>
+            <rect x="70" y="116" width="60" height="20" rx="5" fill="#FFFFFF" opacity="0.92"/>
+            <text x="100" y="130" text-anchor="middle" fill="#111315" font-family="Montserrat, sans-serif" font-weight="900" font-size="10">OFERTA</text>
+            ${logoOverlay}
+          </svg>
+        `;
+      }
+
       return '';
     }  
 }

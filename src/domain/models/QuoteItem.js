@@ -1,7 +1,7 @@
 let quoteItemSequence = 0;
 
 export class QuoteItem {
-  constructor({ id, productId, code, name, colorName, colorHex, size, customType, placement, qty }) {
+  constructor({ id, productId, code, name, colorName, colorHex, size, customType, placement, qty, price = 0 }) {
     quoteItemSequence += 1;
     this.id = id || `quote-item-${Date.now()}-${quoteItemSequence}`;
     this.productId = productId;
@@ -12,6 +12,7 @@ export class QuoteItem {
     this.size = size;
     this.customType = customType;
     this.placement = placement;
+    this.price = Number(price) || 0;
     this.qty = Math.max(1, parseInt(qty, 10) || 1);
   }
 

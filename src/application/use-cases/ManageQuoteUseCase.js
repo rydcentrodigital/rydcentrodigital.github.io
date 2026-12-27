@@ -64,7 +64,8 @@ export class ManageQuoteUseCase {
     return {
       items: [...this.items],
       totalUniqueItems: this.items.length,
-      totalUnits: QuoteCalculatorService.calculateTotalUnits(this.items)
+      totalUnits: QuoteCalculatorService.calculateTotalUnits(this.items),
+      totalPrice: QuoteCalculatorService.calculateTotalPrice(this.items)
     };
   }
 
